@@ -1,0 +1,7 @@
+node_modules/
+frontend/backend/node_modules/
+.env
+.env.*
+!.env.example
+uploads/
+.DS_Store

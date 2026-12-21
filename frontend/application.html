@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Application | InternConnect</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .form-page {
+            min-height: 100vh;
+            padding: 45px 15px;
+            background: linear-gradient(135deg, #edf0ff, #f6efff);
+        }
+
+        .form-container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px #29205c18;
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-heading h1 {
+            color: #26366e;
+            margin-bottom: 12px;
+        }
+
+        .form-heading p {
+            color: #777;
+        }
+
+        .form-section {
+            margin: 28px 0 18px;
+            color: #7957e8;
+            font-size: 19px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #303b60;
+        }
+
+        .field input, .field select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dcddec;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        .field input:focus, .field select:focus {
+            border-color: #7957e8;
+            box-shadow: 0 0 0 3px #7957e820;
+        }
+
+        .upload-box {
+            padding: 22px;
+            border: 2px dashed #b8a7ef;
+            border-radius: 12px;
+            background: #faf9ff;
+            text-align: center;
+        }
+
+        .upload-box input {
+            margin-top: 12px;
+            max-width: 100%;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 16px;
+            background: #7957e8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        .submit-btn:hover {
+            background: #5e3bc7;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #7957e8;
+            text-decoration: none;
+        }
+
+        #message {
+            margin-top: 18px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-container {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="form-page">
+
+    <div class="form-container">
+
+        <div class="form-heading">
+            <h1>Internship Application</h1>
+            <p>Complete the form below to apply for your internship opportunity.</p>
+        </div>
+
+        <form id="applicationForm">
+
+            <h3 class="form-section">👤 Personal Information</h3>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>Full Name *</label>
+                    <input type="text" name="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="field">
+                    <label>Email Address *</label>
+                    <input type="email" name="email" placeholder="example@gmail.com" required>
+                </div>
+
+                <div class="field">
+                    <label>Mobile Number *</label>
+                    <input type="tel" name="mobile" placeholder="10-digit mobile number"
+                           pattern="[6-9][0-9]{9}" maxlength="10" required>
+                </div>
+
+                <div class="field">
+                    <label>College Name *</label>
+                    <input type="text" name="college" placeholder="Enter college name" required>
+                </div>
+            </div>
+
+            <h3 class="form-section">🎓 Academic Information</h3>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>Department *</label>
+                    <select name="department" required>
+                        <option value="">Select Department</option>
+                        <option>CSE</option>
+                        <option>IT</option>
+                        <option>ECE</option>
+                        <option>EEE</option>
+                        <option>Mechanical</option>
+                        <option>Civil</option>
+                        <option>AI & DS</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Year of Study *</label>
+                    <select name="year" required>
+                        <option value="">Select Year</option>
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+                    </select>
+                </div>
+            </div>
+
+            <h3 class="form-section">💼 Internship Details</h3>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>Internship Domain *</label>
+                    <select name="domain" required>
+                        <option value="">Select Domain</option>
+                        <option>Full Stack Development</option>
+                        <option>Web Development</option>
+                        <option>Python Development</option>
+                        <option>Java Development</option>
+                        <option>Data Science</option>
+                        <option>Artificial Intelligence</option>
+                        <option>Machine Learning</option>
+                        <option>Cloud Computing</option>
+                        <option>Cyber Security</option>
+                        <option>UI/UX Design</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Internship Duration *</label>
+                    <select name="duration" required>
+                        <option value="">Select Duration</option>
+                        <option>1 Month</option>
+                        <option>2 Months</option>
+                        <option>3 Months</option>
+                        <option>6 Months</option>
+                    </select>
+                </div>
+            </div>
+
+            <h3 class="form-section">📄 Upload Resume</h3>
+
+            <div class="upload-box">
+                <p>Upload your resume in PDF format</p>
+                <input type="file" name="resume" accept=".pdf,application/pdf" required>
+                <p style="font-size:12px;color:#777;margin-top:10px;">
+                    PDF files only (Maximum 5 MB)
+                </p>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Application →
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+    </div>
+</div>
+
+<script src="application.js"></script>
+</body>
+</html>

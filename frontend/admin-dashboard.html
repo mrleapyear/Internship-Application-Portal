@@ -1,0 +1,79 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - InternConnect</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+
+    <header class="header">
+        <h2>InternConnect</h2>
+        <button id="logoutButton">Logout</button>
+    </header>
+
+    <main class="container">
+        <h1>Admin Dashboard</h1>
+        <p>Manage student internship applications.</p>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Applications</h3>
+                <p id="totalCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p id="pendingCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Selected</h3>
+                <p id="selectedCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Rejected</h3>
+                <p id="rejectedCount">0</p>
+            </div>
+        </section>
+
+        <section class="applications">
+            <h2>Student Applications</h2>
+
+            <input type="text" id="searchInput"
+                placeholder="Search by student name or email">
+
+            <select id="domainFilter">
+                <option value="">All Domains</option>
+                <option value="Full Stack Development">Full Stack Development</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Java Development">Java Development</option>
+                <option value="Python Development">Python Development</option>
+            </select>
+            <select id="statusFilter">
+    <option value="">All Statuses</option>
+    <option value="Pending">Pending</option>
+    <option value="Selected">Selected</option>
+    <option value="Rejected">Rejected</option>
+</select>
+
+<label for="startDate">From:</label>
+<input type="date" id="startDate">
+
+<label for="endDate">To:</label>
+<input type="date" id="endDate">
+
+            <div id="applicationList">
+                <p>Loading applications...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
+```
