@@ -473,10 +473,33 @@ Application ID: ${application.applicationId}`
 // Connect database and start server
 async function startServer() {
     try {
-        const mongoUri = process.env.MONGODB_URI;
+        const mongoUri = process.env.MONGODB_URI?.trim();
 
         if (!mongoUri) {
-            throw new Error("MONGODB_URI is missing from environment variables.");
+            throw new Error("MONGODB_URI is missing");
+        }
+
+        // Validate URI without exposing credentials
+        let parsed;
+
+        try {
+            parsed = new URL(mongoUri);
+        } catch {
+            throw new Error("MongoDB URI is not a valid URL");
+        }
+
+        console.log("MongoDB URI diagnostic:", {
+            protocol: parsed.protocol,
+            hostname: parsed.hostname,
+            usernamePresent: Boolean(parsed.username),
+            passwordPresent: Boolean(parsed.password)
+        });
+
+        if (
+            !["mongodb:", "mongodb+srv:"].includes(parsed.protocol) ||
+            !parsed.hostname
+        ) {
+            throw new Error("MongoDB protocol or hostname is invalid");
         }
 
         await mongoose.connect(mongoUri);
@@ -490,7 +513,7 @@ async function startServer() {
         });
 
     } catch (error) {
-        console.error("MongoDB Connection Failed:", error.message);
+        console.error("Startup error:", error.message);
         process.exit(1);
     }
 }
