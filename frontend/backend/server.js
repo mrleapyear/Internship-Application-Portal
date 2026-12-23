@@ -419,8 +419,13 @@ app.post(
                 duration,
                 resume: req.file.filename
             });
+await application.save();
 
-            await application.save();
+// Respond immediately to the frontend
+res.status(201).json({
+    message: "Application submitted successfully!",
+    applicationId: application.applicationId
+});
 
             // Send acknowledgement email to student
             await sendEmail(
@@ -429,6 +434,8 @@ app.post(
                 `Dear ${application.fullName},
 
 Your internship application has been submitted successfully!
+
+WE will get back to you soon with the status of your application.
 
 Application ID: ${application.applicationId}
 Domain: ${application.domain}
