@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://internship-application-portal-o8r3.onrender.com";
 const token = sessionStorage.getItem("adminToken");
 
 const applicationList = document.getElementById("applicationList");
