@@ -363,6 +363,7 @@ app.post("/api/admin/login", async (req, res) => {
 // Submit student application
 
 
+
 app.post(
     "/api/applications",
     upload.single("resume"),
@@ -373,9 +374,11 @@ app.post(
                 department, year, domain, duration
             } = req.body;
 
-            if (!fullName || !email || !mobile ||
+            if (
+                !fullName || !email || !mobile ||
                 !college || !department || !year ||
-                !domain || !duration || !req.file) {
+                !domain || !duration || !req.file
+            ) {
                 if (req.file) fs.unlinkSync(req.file.path);
 
                 return res.status(400).json({
@@ -396,7 +399,6 @@ app.post(
                 });
             }
 
-            // Generate the next application number safely
             const counter = await ApplicationCounter.findOneAndUpdate(
                 { name: "applicationId" },
                 { $inc: { sequence: 1 } },
@@ -419,23 +421,22 @@ app.post(
                 duration,
                 resume: req.file.filename
             });
-await application.save();
 
-// Respond immediately to the frontend
-res.status(201).json({
-    message: "Application submitted successfully!",
-    applicationId: application.applicationId
-});
+            await application.save();
 
-            // Send acknowledgement email to student
-            await sendEmail(
+            // Send exactly ONE HTTP success response
+            res.status(201).json({
+                message: "Application submitted successfully!",
+                applicationId: application.applicationId
+            });
+
+            // Send emails in the background
+            sendEmail(
                 application.email,
                 "YADHRONICS - Application Submitted",
                 `Dear ${application.fullName},
 
 Your internship application has been submitted successfully!
-
-WE will get back to you soon with the status of your application.
 
 Application ID: ${application.applicationId}
 Domain: ${application.domain}
@@ -445,10 +446,11 @@ Thank you for applying to YADHRONICS.
 
 Regards,
 YADHRONICS Team`
-            );
+            ).catch(error => {
+                console.error("Student email failed:", error);
+            });
 
-            // Send notification email to admin
-            await sendEmail(
+            sendEmail(
                 process.env.ADMIN_EMAIL,
                 "YADHRONICS - New Application Received",
                 `A new internship application has been received.
@@ -457,19 +459,18 @@ Student Name: ${application.fullName}
 Student Email: ${application.email}
 Domain: ${application.domain}
 Application ID: ${application.applicationId}`
-            );
-
-            res.status(201).json({
-                message: "Application submitted successfully!",
-                applicationId: application.applicationId
+            ).catch(error => {
+                console.error("Admin email failed:", error);
             });
 
         } catch (error) {
             console.error("Application submission error:", error);
 
-            res.status(500).json({
-                message: "Unable to submit application."
-            });
+            if (!res.headersSent) {
+                return res.status(500).json({
+                    message: "Unable to submit application."
+                });
+            }
         }
     }
 );
@@ -480,10 +481,14 @@ Application ID: ${application.applicationId}`
 // Connect database and start server
 async function startServer() {
     try {
-        const mongoUri = process.env.MONGODB_URI?.trim();
+        const mongoUri = (
+            process.env.MONGODB_URI ||
+            process.env.MONGO_URI ||
+            ""
+        ).trim();
 
         if (!mongoUri) {
-            throw new Error("MONGODB_URI is missing");
+            throw new Error("MONGODB_URI or MONGO_URI is missing");
         }
 
         // Validate URI without exposing credentials
